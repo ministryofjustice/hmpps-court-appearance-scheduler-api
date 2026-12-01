@@ -27,14 +27,18 @@ import java.util.concurrent.TimeUnit
 @RestController
 @RequestMapping(value = ["/schedule-replication"])
 class ScheduleReplicationController(private val findIds: FindIds) {
-  private val concurrencyGate = Semaphore(1, true)
+  private val concurrencyGate = Semaphore(4, true)
 
-  @Operation(summary = "Finds the ids of scheduled court appearances for the provided parameters")
+  @Operation(summary = "Finds the ids of scheduled court appearances for the provided parameters.")
   @ApiResponses(
     value = [
       ApiResponse(
         responseCode = "400",
-        description = "Bad request, client error. The response will contain information about the error.",
+        description =
+"""
+Bad request, client error. The response will contain information about the error.
+These are usually validation exceptions such as end must be after start.
+""",
         content = [Content(schema = Schema(implementation = ErrorResponse::class))],
       ),
       ApiResponse(
@@ -49,7 +53,7 @@ class ScheduleReplicationController(private val findIds: FindIds) {
       ),
       ApiResponse(
         responseCode = "429",
-        description = "Too many requests. Concurrent requests not permitted on this version, pages must be requested sequentially.",
+        description = "Too many requests. Limited to 4 concurrent requests per pod.",
         content = [Content(schema = Schema(implementation = ErrorResponse::class))],
       ),
       ApiResponse(
@@ -75,7 +79,7 @@ class ScheduleReplicationController(private val findIds: FindIds) {
         .body(
           ErrorResponse(
             HttpStatus.TOO_MANY_REQUESTS.value(),
-            developerMessage = "Concurrent pagination limit reached. Fetch pages sequentially.",
+            developerMessage = "Concurrent requests limit reached.",
           ),
         )
     }

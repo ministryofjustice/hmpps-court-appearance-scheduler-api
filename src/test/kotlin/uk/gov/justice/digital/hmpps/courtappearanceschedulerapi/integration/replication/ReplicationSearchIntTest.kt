@@ -69,7 +69,6 @@ class ReplicationSearchIntTest(
     val request = searchRequest(start = LocalDate.now().minusDays(90), end = LocalDate.now().minusDays(60))
     val res = searchAppearances(request).successResponse<IdSearchResponse>()
     assertThat(res.content).isEmpty()
-    assertThat(res.metadata.totalElements).isEqualTo(0)
   }
 
   @Test
@@ -82,7 +81,7 @@ class ReplicationSearchIntTest(
     }
     val request = searchRequest(start = start, end = end)
     val res = searchAppearances(request).successResponse<IdSearchResponse>()
-    assertThat(res.metadata.totalElements).isEqualTo(7)
+    assertThat(res.content).hasSize(7)
     assertThat(res.content.map { it.id }).containsExactlyElementsOf(appearances.subList(1, 8).map { it.id })
   }
 
@@ -95,7 +94,6 @@ class ReplicationSearchIntTest(
 
     val res = searchAppearances(searchRequest(personIdentifier = personToFind.identifier)).successResponse<IdSearchResponse>()
     assertThat(res.content).hasSize(1)
-    assertThat(res.metadata.totalElements).isEqualTo(1)
     assertThat(res.content.single().id).isEqualTo(toFind.id)
   }
 
@@ -108,7 +106,6 @@ class ReplicationSearchIntTest(
 
     val res = searchAppearances(searchRequest(prisonCode = personToFind.prisonCode)).successResponse<IdSearchResponse>()
     assertThat(res.content).hasSize(1)
-    assertThat(res.metadata.totalElements).isEqualTo(1)
     assertThat(res.content.single().id).isEqualTo(toFind.id)
   }
 
@@ -117,9 +114,7 @@ class ReplicationSearchIntTest(
     end: LocalDate = LocalDate.now().plusDays(10),
     prisonCode: String? = null,
     personIdentifier: String? = null,
-    page: Int = 1,
-    size: Int = 10,
-  ) = IdSearchRequest(start, end, prisonCode, personIdentifier, page, size)
+  ) = IdSearchRequest(start, end, prisonCode, personIdentifier)
 
   private fun searchAppearances(
     request: IdSearchRequest,
@@ -130,8 +125,6 @@ class ReplicationSearchIntTest(
       builder.path(URL_TO_TEST)
         .queryParam("start", request.start)
         .queryParam("end", request.end)
-        .queryParam("page", request.page)
-        .queryParam("size", request.size)
 
       request.prisonCode?.also { builder.queryParam("prisonCode", it) }
       request.personIdentifier?.also { builder.queryParam("personIdentifier", it) }
