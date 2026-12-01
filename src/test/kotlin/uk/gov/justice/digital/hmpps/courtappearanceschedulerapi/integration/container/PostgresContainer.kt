@@ -6,7 +6,6 @@ import org.testcontainers.containers.output.Slf4jLogConsumer
 import org.testcontainers.containers.wait.strategy.Wait
 import java.io.IOException
 import java.net.ServerSocket
-import kotlin.getValue
 
 object PostgresContainer {
   private val log = LoggerFactory.getLogger(this::class.java)
@@ -18,7 +17,7 @@ object PostgresContainer {
 
     val logConsumer = Slf4jLogConsumer(log).withPrefix("postgresql")
 
-    return PostgreSQLContainer<Nothing>("postgres:18").apply {
+    return PostgreSQLContainer<Nothing>("postgres:19").apply {
       withEnv("HOSTNAME_EXTERNAL", "localhost")
       withDatabaseName("appearance")
       withUsername("court")
