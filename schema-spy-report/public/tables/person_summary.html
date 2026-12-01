@@ -197,7 +197,7 @@
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td><span id="prison_code">prison_code</span></td>
+                                    <td class='foreignKey' title='Foreign Key'><i class='icon ion-key iconkey' style='padding-left: 5px;'></i><span id="prison_code">prison_code</span></td>
                                     <td>varchar</td>
                                     <td>6</td>
                                     <td title='nullable'>√</td>
@@ -209,6 +209,11 @@
                                     </td>
                                     <td>
                                         <table border='0' cellspacing='0' cellpadding='0'>
+                                            <tr>
+                                                <td title="person_summary.prison_code&#39;s name implies that it&#39;s a child of court_code.code, but it doesn&#39;t reference that column."><a href='court_code.html'>court_code</a><span class='relatedKey'>.code</span></td>
+                                                <td class="constraint detail">Implied Constraint</td>
+                                                <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
+                                            </tr>
                                         </table>
                                     </td>
                                     <td></td>
@@ -271,6 +276,12 @@
                                     <td>Performance</td>
                                     <td></td>
                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <td title='Indexed'>idx_person_summary_prison_code</td>
+                                    <td>Performance</td>
+                                    <td><span title='Ascending'>Asc</span>/<span title='Ascending'>Asc</span></td>
+                                    <td>prison_code + person_identifier</td>
                                 </tr>
                                 </tbody>
                             </table>

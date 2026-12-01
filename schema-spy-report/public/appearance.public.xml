@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?><database name="appearance" schema="public" type="PostgreSQL - 18.6 (Debian 18.6-1.pgdg13+2)">
+<?xml version="1.0" encoding="UTF-8"?><database name="appearance" schema="public" type="PostgreSQL - 19.0 (Debian 19.0-2.pgdg13+1)">
    <sequences>
       <sequence increment="1" name="audit_revision_id_seq" startValue="1"/>
    </sequences>
    <tables>
-      <table catalog="appearance" name="audit_revision" remarks="" schema="public" type="TABLE">
+      <table name="audit_revision" remarks="" schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('audit_revision_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
-            <child catalog="appearance" column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance"/>
-            <child catalog="appearance" column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
-            <child catalog="appearance" column="rev_id" foreignKey="fk_court_appearance_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
-            <child catalog="appearance" column="rev_id" foreignKey="fk_court_appearance_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
-            <child catalog="appearance" column="rev_id" foreignKey="fk_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="hmpps_domain_event_audit"/>
+            <child column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <child column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
+            <child column="rev_id" foreignKey="fk_court_appearance_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
+            <child column="rev_id" foreignKey="fk_court_appearance_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
+            <child column="rev_id" foreignKey="fk_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="hmpps_domain_event_audit"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="timestamp" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="source" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
@@ -23,27 +23,29 @@
          </index>
          <checkConstraint constraint="((source)::text = ANY ((ARRAY['DPS'::character varying, 'NOMIS'::character varying])::text[]))" name="ch_audit_revision_source"/>
       </table>
-      <table catalog="appearance" name="court_appearance" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="appearance" column="court_appearance_id" foreignKey="pk_court_appearance_movement_court_appearance" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
+            <child column="court_appearance_id" foreignKey="pk_court_appearance_movement_court_appearance" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <parent catalog="appearance" column="person_identifier" foreignKey="pk_court_appearance_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
+            <parent column="person_identifier" foreignKey="pk_court_appearance_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
          </column>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="fk_court_appearance_court_code" implied="false" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="appearance" column="id" foreignKey="fk_court_appearance_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_reason"/>
+            <parent column="id" foreignKey="fk_court_appearance_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_reason"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="external" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="status_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="appearance" column="id" foreignKey="fk_court_appearance_status" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_status"/>
+            <parent column="id" foreignKey="fk_court_appearance_status" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_status"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="6" id="7" name="start" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="6" id="8" name="end" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="legacy_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="appearance" column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="external_reference" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
@@ -60,6 +62,9 @@
             <column ascending="true" name="status_id"/>
             <column ascending="true" name="start"/>
          </index>
+         <index name="idx_court_appearance_start" unique="false">
+            <column ascending="true" name="start"/>
+         </index>
          <index name="uq_court_appearance_external_reference" unique="true">
             <column ascending="true" name="external_reference"/>
          </index>
@@ -69,17 +74,19 @@
          <checkConstraint constraint="reason_id IS NOT NULL" name="court_appearance_reason_id_not_null1"/>
          <checkConstraint constraint="status_id IS NOT NULL" name="court_appearance_status_id_not_null1"/>
       </table>
-      <table catalog="appearance" name="court_appearance_audit" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="appearance" column="id" foreignKey="fk_court_appearance_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="fk_court_appearance_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <parent catalog="appearance" column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
+            <parent column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
          </column>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="external" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="status_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -87,7 +94,7 @@
          <column autoUpdated="false" defaultValue="null" digits="6" id="10" name="end" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="legacy_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="appearance" column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="external_reference" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
@@ -100,19 +107,23 @@
             <column ascending="true" name="external_reference"/>
          </index>
       </table>
-      <table catalog="appearance" name="court_appearance_movement" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance_movement" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="court_appearance_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="appearance" column="id" foreignKey="pk_court_appearance_movement_court_appearance" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <parent column="id" foreignKey="pk_court_appearance_movement_court_appearance" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <parent catalog="appearance" column="person_identifier" foreignKey="pk_court_appearance_movement_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
+            <parent column="person_identifier" foreignKey="pk_court_appearance_movement_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
          </column>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="appearance" column="id" foreignKey="fk_court_appearance_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_reason"/>
+            <parent column="id" foreignKey="fk_court_appearance_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_reason"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="direction" nullable="false" remarks="" size="3" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="6" id="8" name="occurred_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
@@ -133,19 +144,23 @@
          </index>
          <checkConstraint constraint="((direction)::text = ANY ((ARRAY['IN'::character varying, 'OUT'::character varying])::text[]))" name="ch_court_appearance_movement_direction"/>
       </table>
-      <table catalog="appearance" name="court_appearance_movement_audit" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance_movement_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="appearance" column="id" foreignKey="fk_court_appearance_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="fk_court_appearance_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="court_appearance_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <parent catalog="appearance" column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
+            <parent column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
          </column>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="court_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="direction" nullable="false" remarks="" size="3" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="6" id="10" name="occurred_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
@@ -161,10 +176,10 @@
             <column ascending="true" name="court_appearance_id"/>
          </index>
       </table>
-      <table catalog="appearance" name="court_appearance_reason" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance_reason" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="appearance" column="reason_id" foreignKey="fk_court_appearance_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
-            <child catalog="appearance" column="reason_id" foreignKey="fk_court_appearance_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
+            <child column="reason_id" foreignKey="fk_court_appearance_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <child column="reason_id" foreignKey="fk_court_appearance_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="16" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
@@ -182,9 +197,9 @@
             <column ascending="true" name="sequence_number"/>
          </index>
       </table>
-      <table catalog="appearance" name="court_appearance_status" remarks="" schema="public" type="TABLE">
+      <table name="court_appearance_status" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="appearance" column="status_id" foreignKey="fk_court_appearance_status" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <child column="status_id" foreignKey="fk_court_appearance_status" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="16" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
@@ -200,7 +215,42 @@
             <column ascending="true" name="sequence_number"/>
          </index>
       </table>
-      <table catalog="appearance" name="hmpps_domain_event" remarks="" schema="public" type="TABLE">
+      <table name="court_code" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="6" type="varchar" typeCode="12">
+            <child column="court_code" foreignKey="fk_court_appearance_court_code" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <child column="court_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
+            <child column="court_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
+            <child column="prison_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
+            <child column="court_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
+            <child column="prison_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
+            <child column="prison_code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="sort" nullable="false" remarks="" size="2147483647" type="bytea" typeCode="-2"/>
+         <primaryKey column="code" sequenceNumberInPK="1"/>
+         <index name="pk_court_code" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+      </table>
+      <table name="flyway_schema_history" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="installed_rank" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="true" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="200" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="type" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="script" nullable="false" remarks="" size="1000" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="checksum" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="installed_by" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="7" name="installed_on" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="execution_time" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="success" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="installed_rank" sequenceNumberInPK="1"/>
+         <index name="flyway_schema_history_pk" unique="true">
+            <column ascending="true" name="installed_rank"/>
+         </index>
+         <index name="flyway_schema_history_s_idx" unique="false">
+            <column ascending="true" name="success"/>
+         </index>
+      </table>
+      <table name="hmpps_domain_event" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="entity_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -215,9 +265,9 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="appearance" name="hmpps_domain_event_audit" remarks="" schema="public" type="TABLE">
+      <table name="hmpps_domain_event_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="appearance" column="id" foreignKey="fk_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="fk_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -237,7 +287,7 @@
             <column ascending="true" name="entity_id"/>
          </index>
       </table>
-      <table catalog="appearance" name="migration_system_audit" remarks="" schema="public" type="TABLE">
+      <table name="migration_system_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="created_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="created_by" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
@@ -248,25 +298,31 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="appearance" name="person_summary" remarks="" schema="public" type="TABLE">
+      <table name="person_summary" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <child catalog="appearance" column="person_identifier" foreignKey="pk_court_appearance_person" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
-            <child catalog="appearance" column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
-            <child catalog="appearance" column="person_identifier" foreignKey="pk_court_appearance_movement_person" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
-            <child catalog="appearance" column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
+            <child column="person_identifier" foreignKey="pk_court_appearance_person" implied="false" onDeleteCascade="false" schema="public" table="court_appearance"/>
+            <child column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_audit"/>
+            <child column="person_identifier" foreignKey="pk_court_appearance_movement_person" implied="false" onDeleteCascade="false" schema="public" table="court_appearance_movement"/>
+            <child column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_appearance_movement_audit"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="first_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="last_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
-         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="true" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="true" remarks="" size="6" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="court_code"/>
+         </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cell_location" nullable="true" remarks="" size="64" type="varchar" typeCode="12"/>
          <primaryKey column="person_identifier" sequenceNumberInPK="1"/>
          <index name="pk_person_summary" unique="true">
             <column ascending="true" name="person_identifier"/>
          </index>
          <index name="idx_person_summary_name" unique="false"/>
+         <index name="idx_person_summary_prison_code" unique="false">
+            <column ascending="true" name="prison_code"/>
+            <column ascending="true" name="person_identifier"/>
+         </index>
       </table>
-      <table catalog="appearance" name="reconciliation_history" remarks="" schema="public" type="TABLE">
+      <table name="reconciliation_history" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="type" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="requested_on" nullable="false" remarks="" size="13" type="date" typeCode="91"/>

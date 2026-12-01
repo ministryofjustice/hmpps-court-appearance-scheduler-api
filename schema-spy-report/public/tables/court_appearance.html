@@ -170,7 +170,7 @@
                                     <td></td>
                                 </tr>
                                 <tr>
-                                    <td><span id="court_code">court_code</span></td>
+                                    <td class='foreignKey' title='Foreign Key'><i class='icon ion-key iconkey' style='padding-left: 5px;'></i><span id="court_code">court_code</span></td>
                                     <td>varchar</td>
                                     <td>6</td>
                                     <td title=''></td>
@@ -182,6 +182,11 @@
                                     </td>
                                     <td>
                                         <table border='0' cellspacing='0' cellpadding='0'>
+                                            <tr>
+                                                <td title="court_appearance.court_code references court_code.code via fk_court_appearance_court_code"><a href='court_code.html'>court_code</a><span class='relatedKey'>.code</span></td>
+                                                <td class="constraint detail">fk_court_appearance_court_code</td>
+                                                <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
+                                            </tr>
                                         </table>
                                     </td>
                                     <td></td>
@@ -384,6 +389,12 @@
                                     <td>Performance</td>
                                     <td><span title='Ascending'>Asc</span>/<span title='Ascending'>Asc</span>/<span title='Ascending'>Asc</span></td>
                                     <td>person_identifier + status_id + start</td>
+                                </tr>
+                                <tr>
+                                    <td title='Indexed'>idx_court_appearance_start</td>
+                                    <td>Performance</td>
+                                    <td><span title='Ascending'>Asc</span></td>
+                                    <td>start</td>
                                 </tr>
                                 <tr>
                                     <td class='uniqueKey' title='Unique Key'><i class='icon ion-key iconkey'></i> uq_court_appearance_external_reference</td>

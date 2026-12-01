@@ -1,12 +1,14 @@
+court_code
 audit_revision
-person_summary
 court_appearance_reason
 court_appearance_status
+person_summary
 court_appearance
 hmpps_domain_event_audit
-court_appearance_movement_audit
 court_appearance_audit
+court_appearance_movement_audit
 court_appearance_movement
+flyway_schema_history
 hmpps_domain_event
 migration_system_audit
 reconciliation_history
