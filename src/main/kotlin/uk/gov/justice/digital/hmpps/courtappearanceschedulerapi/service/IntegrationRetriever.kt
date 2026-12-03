@@ -28,6 +28,7 @@ class IntegrationRetriever(
 private fun CourtAppearance.forIntegration() = IntegrationAppearance(
   id,
   person.identifier,
+  person.prisonCode ?: "OUT",
   courtCode.code,
   reason.forIntegration(),
   start,
