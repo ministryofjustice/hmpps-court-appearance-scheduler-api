@@ -78,7 +78,7 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
       listOf(
         Tag().name(INTEGRATIONS).description("DPS integration endpoints"),
         Tag().name(UI).description("UI endpoints - not to be use by any other client"),
-        Tag().name(REPLICATION).description("Endpoints for schedule replication - not to be use by any other client"),
+        Tag().name(REPLICATION).description("Endpoints for schedule replication - not to be used by any other client"),
         Tag().name(SYNC).description("Legacy sync endpoints - not to be use by any other client"),
       ),
     )
@@ -118,13 +118,14 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
         emptyList()
       }
       if (roles.isNotEmpty()) {
-        val rolesDescription = """
-            Requires one of the following roles:
-            ${roles.joinToString(prefix = "* ", separator = "${System.lineSeparator()}* ")}
-        """.trimMargin()
+        val rolesDescription =
+          """
+        Requires one of the following roles:
+        ${roles.joinToString(prefix = "* ", separator = "${System.lineSeparator()}* ")}
+          """.trimMargin()
         operation.description = operation.description?.let { des ->
           """
-            $des
+          $des
           """.trimMargin()
         } ?: rolesDescription
         roles.forEach { role ->
