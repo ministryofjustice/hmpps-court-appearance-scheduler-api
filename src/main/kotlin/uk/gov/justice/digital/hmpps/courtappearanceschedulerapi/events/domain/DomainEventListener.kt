@@ -11,6 +11,7 @@ import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.events.Notificat
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.service.person.PersonUpdatedHandler
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.service.person.PrisonerMergedHandler
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.service.person.PrisonerReceivedHandler
+import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.service.person.PrisonerReleasedHandler
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.service.ras.RasAppearanceHandler
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.sync.internal.CourtAppearanceClonedHandler
 import java.time.LocalDateTime
@@ -21,6 +22,7 @@ class DomainEventListener(
   private val person: PersonUpdatedHandler,
   private val merged: PrisonerMergedHandler,
   private val received: PrisonerReceivedHandler,
+  private val released: PrisonerReleasedHandler,
   private val rasHandler: RasAppearanceHandler,
   private val cacHandler: CourtAppearanceClonedHandler,
 ) {
@@ -33,6 +35,7 @@ class DomainEventListener(
         PrisonerUpdated.EVENT_TYPE -> person.handle(jsonMapper.readValue(notification.message))
         PrisonerMerged.EVENT_TYPE -> merged.handle(jsonMapper.readValue(notification.message))
         PrisonerReceived.EVENT_TYPE -> received.handle(jsonMapper.readValue(notification.message))
+        PrisonerReleased.EVENT_TYPE -> released.handle(jsonMapper.readValue(notification.message))
         RasAppearanceDeleted.EVENT_TYPE, RasAppearanceInserted.EVENT_TYPE, RasAppearanceUpdated.EVENT_TYPE ->
           rasHandler.handle(jsonMapper.readValue(notification.message))
 

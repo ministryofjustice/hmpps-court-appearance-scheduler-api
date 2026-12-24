@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearance
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceReasonRepository
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceRepository
+import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceStatus
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceStatusRepository
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.getReasonByCode
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.getStatusByCode
@@ -66,7 +67,8 @@ class RasAppearanceHandler(
         cas.applyComments(ChangeAppearanceComments(ras.comments))
         cas.calculateStatus(
           statusRepository::getStatusByCode,
-          ras.start.isBefore(mrm?.movementDateTime ?: LocalDateTime.now()),
+          ras.start.isBefore(mrm?.movementDateTime ?: LocalDateTime.now()) &&
+            !cas.hasStatus(CourtAppearanceStatus.Code.IN_PROGRESS),
           ras.isDuplicate,
         )
       }
