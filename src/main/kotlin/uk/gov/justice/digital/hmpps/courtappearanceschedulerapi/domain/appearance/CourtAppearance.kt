@@ -168,6 +168,9 @@ final class CourtAppearance(
   @Transient
   private var appliedActions: List<CourtAppearanceAction> = listOf()
 
+  @Transient
+  private var movementRemoved = false
+
   @PostLoad
   private fun load() {
     appliedActions = listOf()
@@ -207,6 +210,7 @@ final class CourtAppearance(
   fun removeMovement(movement: CourtAppearanceMovement) = apply {
     movements.remove(movement)
     movement.courtAppearance = null
+    movementRemoved = true
   }
 
   fun movePerson(person: PersonSummary) = apply {
@@ -217,11 +221,12 @@ final class CourtAppearance(
     statusProvider: StatusProvider,
     completeOverride: Boolean = false,
     unscheduleOverride: Boolean = false,
+    inProgressOverride: Boolean = false,
   ) = apply {
     val (statusCode, action) = when {
       unscheduleOverride -> CourtAppearanceStatus.Code.UNSCHEDULED to UnscheduleAppearance
       completeOverride || isCompleted() -> CourtAppearanceStatus.Code.COMPLETED to CompleteAppearance
-      isInProgress() -> CourtAppearanceStatus.Code.IN_PROGRESS to StartAppearance
+      inProgressOverride || isInProgress() -> CourtAppearanceStatus.Code.IN_PROGRESS to StartAppearance
       isExpired() -> CourtAppearanceStatus.Code.EXPIRED to ExpireAppearance
       else -> CourtAppearanceStatus.Code.SCHEDULED to ScheduleAppearance
     }
@@ -231,11 +236,14 @@ final class CourtAppearance(
     }
   }
 
-  private fun isCompleted() = (::status.isInitialized && status.code == CourtAppearanceStatus.Code.COMPLETED) ||
+  fun hasStatus(code: CourtAppearanceStatus.Code) = ::status.isInitialized && status.code == code
+
+  private fun isCompleted() = hasStatus(CourtAppearanceStatus.Code.COMPLETED) ||
     movements.any { it.direction == IN } ||
     (movements.isNotEmpty() && isInThePast())
 
-  private fun isInProgress() = movements.isNotEmpty() && !isInThePast()
+  private fun isInProgress() = (!movementRemoved && hasStatus(CourtAppearanceStatus.Code.IN_PROGRESS)) ||
+    (movements.isNotEmpty() && !isInThePast())
 
   private fun isExpired() = movements.isEmpty() && isInThePast()
 

@@ -7,6 +7,7 @@ import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.ReasonPro
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.StatusProvider
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearance
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceMovement
+import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.domain.appearance.CourtAppearanceStatus
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.integration.prisonapi.PrisonerMovement
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.integration.prisonapi.mostRecent
 import uk.gov.justice.digital.hmpps.courtappearanceschedulerapi.integration.ras.CourtAppearanceSchedule
@@ -78,7 +79,7 @@ fun CourtAppearance.syncStatus(
   rasScheduleInfo: CourtAppearanceSchedule?,
 ) = apply {
   val unschedule = rasScheduleInfo?.isDuplicate == true || (!currentTerm && start.isAfter(LocalDateTime.now()))
-  calculateStatus(statusProvider, complete, unschedule)
+  calculateStatus(statusProvider, complete && !hasStatus(CourtAppearanceStatus.Code.IN_PROGRESS), unschedule)
 }
 
 fun CourtEventMovement.asEntity(

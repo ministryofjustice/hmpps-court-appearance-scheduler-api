@@ -39,6 +39,7 @@ import java.util.UUID
     JsonSubTypes.Type(value = PrisonerMerged::class, name = PrisonerMerged.EVENT_TYPE),
     JsonSubTypes.Type(value = PrisonerUpdated::class, name = PrisonerUpdated.EVENT_TYPE),
     JsonSubTypes.Type(value = PrisonerReceived::class, name = PrisonerReceived.EVENT_TYPE),
+    JsonSubTypes.Type(value = PrisonerReleased::class, name = PrisonerReleased.EVENT_TYPE),
 
     JsonSubTypes.Type(value = RasAppearanceDeleted::class, name = RasAppearanceDeleted.EVENT_TYPE),
     JsonSubTypes.Type(value = RasAppearanceInserted::class, name = RasAppearanceInserted.EVENT_TYPE),
